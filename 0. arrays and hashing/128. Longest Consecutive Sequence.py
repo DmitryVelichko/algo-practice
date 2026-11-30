@@ -30,7 +30,7 @@
 # 0 <= nums.length <= 105
 # -109 <= nums[i] <= 109
 
-# check with set if there's a number before and after in set
+# Turn nums array into a HashSet. For each number check in the set if there's a number before (than it's a start of a seq) and after (count how long), update longest maximum.
 # O(n), O(n)
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
@@ -38,10 +38,8 @@ class Solution:
         longest = 0
 
         for num in numSet:
-            # check if it's the start of a sequence
             if (num - 1) not in numSet:
-                length = 1
-                while (num + length) in numSet:
-                    length += 1
+                length = 0
+                while (num + length) in numSet: length += 1
                 longest = max(length, longest)
         return longest
