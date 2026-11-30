@@ -29,29 +29,22 @@
 
 package main
 
-// HashSet, check with set if there's a number before and after in set
+// HashSet, check with set if there's a number before and after in set, update longest
 // O(n), O(n)
 func longestConsecutive(nums []int) int {
-	numSet := make(map[int]struct{})
-	longest := 0
-	for _, num := range nums {
-		numSet[num] = struct{}{}
+	set := make(map[int]bool, len(nums))
+	for _, n := range nums {
+		set[n] = true
 	}
 
-	for num := range numSet {
-		// check if it's the start of a sequence, update longest
-		if _, found := numSet[num-1]; !found {
-			length := 1
-			for {
-				if _, exists := numSet[num+length]; exists {
-					length++
-				} else {
-					break
-				}
+	longest := 0
+	for n := range set {
+		if !set[n-1] {
+			length := 0
+			for set[n+length] {
+				length++
 			}
-			if length > longest {
-				longest = length
-			}
+			longest = max(longest, length)
 		}
 	}
 	return longest
