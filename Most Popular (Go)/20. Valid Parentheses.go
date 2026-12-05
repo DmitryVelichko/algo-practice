@@ -52,6 +52,8 @@
 // if it's closing bracket, it must equal the top bracket popped from stack,
 // upon return stack must be empty
 
+package main
+
 // O(n), O(n)
 func isValid(s string) bool {
 	stack := []rune{}
