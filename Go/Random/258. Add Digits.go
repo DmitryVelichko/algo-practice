@@ -27,3 +27,18 @@
 // Follow up: Could you do it without any loop/recursion in O(1) runtime?
 
 // O(log n) Time (based on the number of digits), O(1) space
+
+package main
+
+func addDigits(num int) int {
+	for num >= 10 {
+		sum := 0
+		for num > 0 {
+			digit := num % 10
+			sum += digit
+			num = num / 10
+		}
+		num = sum
+	}
+	return num
+}
