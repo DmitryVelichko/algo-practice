@@ -28,13 +28,30 @@ package main
 
 // Character 0: Check string 1, check string 2... etc
 // O(n*m), n=number of strings, m=length of the shortest string, Space: O(1)
+// 100% unicode safe
 func longestCommonPrefix(strs []string) string {
-	for i := 0; i < len(strs[0]); i++ {
-		for _, s := range strs {
-			if i == len(s) || s[i] != strs[0][i] {
-				return s[:i]
+	runeFirstWord := []rune(strs[0])
+	res := []rune{}
+
+	for i := 0; i < len(runeFirstWord); i++ {
+		for _, str := range strs {
+			runeStr := []rune(str)
+			if i == len(runeStr) || runeStr[i] != runeFirstWord[i] {
+				return string(res)
 			}
 		}
+		res = append(res, runeFirstWord[i])
 	}
-	return strs[0]
+	return string(res)
 }
+
+// func longestCommonPrefix(strs []string) string {
+// 	for i := 0; i < len(strs[0]); i++ {
+// 		for _, s := range strs {
+// 			if i == len(s) || s[i] != strs[0][i] {
+// 				return s[:i]
+// 			}
+// 		}
+// 	}
+// 	return strs[0]
+// }
