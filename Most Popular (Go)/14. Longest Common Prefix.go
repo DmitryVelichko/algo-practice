@@ -45,13 +45,14 @@ func longestCommonPrefix(strs []string) string {
 	return string(res)
 }
 
-// func longestCommonPrefix(strs []string) string {
-// 	for i := 0; i < len(strs[0]); i++ {
-// 		for _, s := range strs {
-// 			if i == len(s) || s[i] != strs[0][i] {
-// 				return s[:i]
-// 			}
-// 		}
-// 	}
-// 	return strs[0]
-// }
+// 100%  safe for ascii chars
+func longestCommonPrefix2(strs []string) string {
+	for i := 0; i < len(strs[0]); i++ {
+		for _, s := range strs {
+			if i == len(s) || s[i] != strs[0][i] {
+				return s[:i]
+			}
+		}
+	}
+	return strs[0]
+}
