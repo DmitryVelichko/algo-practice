@@ -12,3 +12,38 @@
 
 // Note: The way that the robot is "facing" is irrelevant. 'R' will always make the robot move to the right once, 'L' will always make it move left, etc. Also, assume that the magnitude of the robot's movement is the same for each move.
 
+// Example 1:
+
+// Input: moves = "UD"
+// Output: true
+// Explanation: The robot moves up once, and then down once. All moves have the same magnitude, so it ended up at the origin where it started. Therefore, we return true.
+// Example 2:
+
+// Input: moves = "LL"
+// Output: false
+// Explanation: The robot moves left twice. It ends up two "moves" to the left of the origin. We return false because it is not at the origin at the end of its moves.
+
+// Constraints:
+
+// 1 <= moves.length <= 2 * 104
+// moves only contains the characters 'U', 'D', 'L' and 'R'.
+
+package main
+
+// O(n), O(1)
+func judgeCircle(moves string) bool {
+	V := 0
+	H := 0
+	for _, move := range moves {
+		if move == 'L' {
+			H++
+		} else if move == 'R' {
+			H--
+		} else if move == 'U' {
+			V++
+		} else if move == 'D' {
+			V--
+		}
+	}
+	return V == 0 && H == 0
+}
