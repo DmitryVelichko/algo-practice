@@ -35,7 +35,10 @@
 // sentences[i] does not have leading or trailing spaces.
 // All the words in sentences[i] are separated by a single space.
 
+package main
+
 // O(n*m), O(m) since converting to rune arr
+
 func mostWordsFound(sentences []string) int {
 	res := 0
 	for _, str := range sentences {
