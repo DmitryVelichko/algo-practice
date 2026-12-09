@@ -37,8 +37,9 @@
 
 package main
 
-// O(n * k), n - number of strs, k - length of the longest string, O(n*k) - coz of hasmap of arrays
+// Create a hash map where each key is a frequency array made from a string, and the value is a slice of strings belonging to that anagram group.
 // Frequency array of 26 chars: [0++,1++,0++...], hashmap {[1 1 1 0...]: ["bac", "cab"]}
+// O(n * k), n - number of strs, k - length of the longest string, O(n*k) - coz of hasmap of arrays
 func groupAnagrams(strs []string) [][]string {
 	hash := make(map[[26]int][]string)
 
