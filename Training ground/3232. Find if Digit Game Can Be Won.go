@@ -45,3 +45,19 @@
 
 // 1 <= nums.length <= 100
 // 1 <= nums[i] <= 99
+
+package main
+
+// O(n), O(1)
+func canAliceWin(nums []int) bool {
+	sumS := 0
+	sumD := 0
+	for _, num := range nums {
+		if num >= 0 && num < 10 {
+			sumS += num
+		} else {
+			sumD += num
+		}
+	}
+	return sumS > sumD || sumD > sumS
+}
