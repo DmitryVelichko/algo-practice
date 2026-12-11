@@ -51,3 +51,22 @@ func lengthOfLongestSubstring(s string) int {
 	}
 	return res
 }
+
+// For Unicode chars
+func lengthOfLongestSubstring2(s string) int {
+	runes := []rune(s)
+	charSet := make(map[rune]bool)
+	l, res := 0, 0
+
+	for r := 0; r < len(runes); r++ {
+		for charSet[runes[r]] {
+			delete(charSet, runes[l])
+			l++
+		}
+		charSet[runes[r]] = true
+		if r-l+1 > res {
+			res = r - l + 1
+		}
+	}
+	return res
+}
