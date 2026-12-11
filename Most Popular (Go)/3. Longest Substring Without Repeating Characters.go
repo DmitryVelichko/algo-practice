@@ -29,25 +29,22 @@
 // 0 <= s.length <= 105
 // s consists of English letters, digits, symbols and spaces.
 
-// Sliding window. Set, two pointers, while s[r] is in set, remove it and l++,
-// On every iteration add s[r] to set and update max length
-
 package main
 
+// Sliding window. Set, two pointers, while s[r] is in set, remove it and l++,
+// On every iteration add s[r] to set and update max length
 // O(n), O(m), n - length of string, total number of unique chars in the string
 func lengthOfLongestSubstring(s string) int {
 	charSet := make(map[byte]bool)
 	l, res := 0, 0
 
-	for r := 0; r < len(s); r++ {
+	for r := range s {
 		for charSet[s[r]] {
 			delete(charSet, s[l])
 			l++
 		}
 		charSet[s[r]] = true
-		if r-l+1 > res {
-			res = r - l + 1
-		}
+		res = max(res, r-l+1)
 	}
 	return res
 }
@@ -58,15 +55,13 @@ func lengthOfLongestSubstring2(s string) int {
 	charSet := make(map[rune]bool)
 	l, res := 0, 0
 
-	for r := 0; r < len(runes); r++ {
+	for r := range s {
 		for charSet[runes[r]] {
 			delete(charSet, runes[l])
 			l++
 		}
 		charSet[runes[r]] = true
-		if r-l+1 > res {
-			res = r - l + 1
-		}
+		res = max(res, r-l+1)
 	}
 	return res
 }
