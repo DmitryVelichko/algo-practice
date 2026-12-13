@@ -28,4 +28,13 @@
 // 1 <= n <= 1000
 // 0 <= start <= 1000
 // n == nums.length
- 
+
+// O(n), O(1)
+func xorOperation(n int, start int) int {
+	res := 0
+	for i := range n {
+		res ^= start + 2*i
+	}
+	return res
+
+}
