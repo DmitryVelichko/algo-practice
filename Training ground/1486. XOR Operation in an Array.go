@@ -28,6 +28,7 @@
 // 1 <= n <= 1000
 // 0 <= start <= 1000
 // n == nums.length
+package main
 
 // O(n), O(1)
 func xorOperation(n int, start int) int {
