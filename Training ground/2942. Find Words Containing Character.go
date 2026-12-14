@@ -34,3 +34,20 @@
 // x is a lowercase English letter.
 // words[i] consists only of lowercase English letters.\
 
+package main
+
+// O(n*m), O(n)
+func findWordsContaining(words []string, x byte) []int {
+	res := []int{}
+	for i, word := range words {
+
+		for _, char := range word {
+			if char == rune(x) {
+				res = append(res, i)
+				break
+			}
+		}
+
+	}
+	return res
+}
