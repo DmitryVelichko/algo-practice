@@ -25,3 +25,18 @@
 // sentence consists of lowercase English letters.
 
 package main
+
+// O(n), O(1)
+func checkIfPangram(sentence string) bool {
+	var str string = "abcdefghijklmonpqrstuvwxyz"
+	hm := make(map[byte]bool)
+	for i := range str {
+		hm[str[i]] = true
+	}
+	for _, char := range sentence {
+		if _, ok := hm[byte(char)]; ok {
+			delete(hm, byte(char))
+		}
+	}
+	return len(hm) == 0
+}
