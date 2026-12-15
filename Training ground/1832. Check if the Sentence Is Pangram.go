@@ -26,17 +26,15 @@
 
 package main
 
-// O(n), O(1)
+// O(n), O(1), works for ASCII and Unicode
 func checkIfPangram(sentence string) bool {
-	var str string = "abcdefghijklmonpqrstuvwxyz"
-	hm := make(map[byte]bool)
-	for i := range str {
-		hm[str[i]] = true
+	alphabet := "abcdefghijklmonpqrstuvwxyz"
+	hm := make(map[rune]bool)
+	for _, char := range alphabet {
+		hm[char] = true
 	}
 	for _, char := range sentence {
-		if _, ok := hm[byte(char)]; ok {
-			delete(hm, byte(char))
-		}
+		delete(hm, char)
 	}
 	return len(hm) == 0
 }
