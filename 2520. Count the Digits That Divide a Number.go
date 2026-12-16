@@ -30,3 +30,18 @@
 // 1 <= num <= 109
 // num does not contain 0 as one of its digits.
 
+package main
+
+// O(log10 n), O(1)
+func countDigits(num int) int {
+	res := 0
+	num1 := num
+	for num1 != 0 {
+		lastNum := num1 % 10
+		if num%lastNum == 0 {
+			res++
+		}
+		num1 = num1 / 10
+	}
+	return res
+}
