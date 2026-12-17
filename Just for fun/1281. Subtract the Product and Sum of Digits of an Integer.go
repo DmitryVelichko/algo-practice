@@ -29,3 +29,18 @@
 // 1 <= n <= 10^5
 
 package main
+
+// O(log10 n), O(1)
+func subtractProductAndSum(n int) int {
+	product := 1
+	sum := 0
+
+	for n > 0 {
+		digit := n % 10
+		product *= digit
+		sum += digit
+		n /= 10
+	}
+
+	return product - sum
+}
