@@ -29,3 +29,22 @@
 // 2 <= nums.length <= 100
 // 1 <= nums[i] <= 100
 // nums.length % 2 == 0
+
+package main
+
+import "slices"
+
+// O(n log n), O(n)
+func numberGame(nums []int) []int {
+	arr := []int{}
+	slices.Sort(nums)
+	for range nums {
+		if len(nums) > 0 {
+			min1 := nums[0]
+			min2 := nums[1]
+			nums = nums[2:]
+			arr = append(arr, min2, min1)
+		}
+	}
+	return arr
+}
