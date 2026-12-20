@@ -39,3 +39,19 @@
 // 1 <= nums.length <= 2000
 // 1 <= nums[i] <= 2000
 
+package main
+
+// O(n), O(1)
+func differenceOfSum(nums []int) int {
+	sum := 0
+	digitSum := 0
+
+	for _, num := range nums {
+		sum += num
+		for num > 0 {
+			digitSum += num % 10
+			num /= 10
+		}
+	}
+	return sum - digitSum
+}
