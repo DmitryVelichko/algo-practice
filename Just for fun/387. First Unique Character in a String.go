@@ -36,4 +36,19 @@
 // 1 <= s.length <= 105
 // s consists of only lowercase English letters.
 
+package main
 
+// O(n), O(1)
+func firstUniqChar(s string) int {
+	hm := map[byte]int{}
+	for i := range s {
+		// hm[s[i]]++
+		hm[s[i]] = hm[s[i]] + 1
+	}
+	for i := range s {
+		if hm[s[i]] == 1 {
+			return i
+		}
+	}
+	return -1
+}
