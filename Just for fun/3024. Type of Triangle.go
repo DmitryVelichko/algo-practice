@@ -37,6 +37,8 @@
 // nums.length == 3
 // 1 <= nums[i] <= 100
 
+package main
+
 // O(1), O(1)
 func triangleType(nums []int) string {
 	a, b, c := nums[0], nums[1], nums[2]
@@ -52,3 +54,22 @@ func triangleType(nums []int) string {
 	return "scalene"
 }
 
+func triangleType2(nums []int) string {
+	res := []string{"equilateral", "isosceles", "scalene", "none"}
+	mp := map[int]bool{}
+	for _, num := range nums {
+		mp[num] = true
+	}
+	if nums[0]+nums[1] > nums[2] && nums[0]+nums[2] > nums[1] &&
+		nums[1]+nums[2] > nums[0] {
+
+		if len(mp) == 3 {
+			return res[2]
+		} else if len(mp) == 2 {
+			return res[1]
+		} else if len(mp) == 1 {
+			return res[0]
+		}
+	}
+	return res[3]
+}
