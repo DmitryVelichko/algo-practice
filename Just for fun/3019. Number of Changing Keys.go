@@ -33,3 +33,20 @@
 // 1 <= s.length <= 100
 // s consists of only upper case and lower case English letters.
 
+package main
+
+import "strings"
+
+// O(n), O(1)
+func countKeyChanges(s string) int {
+	res := 0
+	for i := range s {
+		if i == 0 {
+			continue
+		}
+		if strings.ToLower(string(s[i])) != strings.ToLower(string(s[i-1])) {
+			res++
+		}
+	}
+	return res
+}
