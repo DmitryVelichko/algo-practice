@@ -23,3 +23,15 @@
 // 1 <= s.length <= 105
 // s[i] is a printable ascii character.
 
+package main
+
+// Two pointers
+// O(n), O(1)
+func reverseString(s []byte) {
+	l, r := 0, len(s)-1
+	for l < r {
+		s[l], s[r] = s[r], s[l]
+		l++
+		r--
+	}
+}
