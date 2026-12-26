@@ -30,6 +30,8 @@
 // s consists of characters with ASCII values in the range [33, 122].
 // s does not contain '\"' or '\\'.
 
+package main
+
 // O(n), O(n)
 func reverseOnlyLetters(str string) string {
 	s := []byte(str)
