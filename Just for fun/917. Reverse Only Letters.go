@@ -29,4 +29,23 @@
 // 1 <= s.length <= 100
 // s consists of characters with ASCII values in the range [33, 122].
 // s does not contain '\"' or '\\'.
- 
+
+// O(n), O(n)
+func reverseOnlyLetters(str string) string {
+	s := []byte(str)
+	l, r := 0, len(s)-1
+	for l < r {
+		if !((s[l] >= 'a' && s[l] <= 'z') || (s[l] >= 'A' && s[l] <= 'Z')) {
+			l++
+			continue
+		}
+		if !((s[r] >= 'a' && s[r] <= 'z') || (s[r] >= 'A' && s[r] <= 'Z')) {
+			r--
+			continue
+		}
+		s[l], s[r] = s[r], s[l]
+		l++
+		r--
+	}
+	return string(s)
+}
