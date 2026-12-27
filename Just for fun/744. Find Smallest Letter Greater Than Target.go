@@ -33,3 +33,22 @@
 // letters contains at least two different characters.
 // target is a lowercase English letter.
 
+package main
+
+// O(log n), O(1)
+func nextGreatestLetter(letters []byte, target byte) byte {
+	l, r := 0, len(letters)-1
+	res := letters[0]
+
+	for l <= r {
+		m := l + (r-l)/2
+		if letters[m] <= target {
+			l = m + 1
+		} else {
+			res = letters[m]
+			r = m - 1
+		}
+	}
+
+	return res
+}
