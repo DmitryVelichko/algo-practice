@@ -48,6 +48,9 @@
 // 1 <= nums[i] <= 100
 
 // O(n), O(n)
+
+package main
+
 func concatWithReverse(nums []int) []int {
 	res := []int{}
 	for i := range nums {
