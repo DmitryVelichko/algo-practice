@@ -46,3 +46,15 @@
 
 // 1 <= nums.length <= 100
 // 1 <= nums[i] <= 100
+
+// O(n), O(n)
+func concatWithReverse(nums []int) []int {
+	res := []int{}
+	for i := range nums {
+		res = append(res, nums[i])
+	}
+	for i := len(nums) - 1; i >= 0; i-- {
+		res = append(res, nums[i])
+	}
+	return res
+}
