@@ -12,3 +12,32 @@
 // The degree of a vertex is the number of edges connected to it.
 
 // Return an integer array ans of size n where ans[i] represents the degree of vertex i.
+
+// Example 1:
+
+// Input:
+// matrix := [][]int{{0, 1, 1}, {1, 0, 1}, {1, 1, 0}}
+
+// Output: [2,2,2]
+
+// Explanation:
+
+// Vertex 0 is connected to vertices 1 and 2, so its degree is 2.
+// Vertex 1 is connected to vertices 0 and 2, so its degree is 2.
+// Vertex 2 is connected to vertices 0 and 1, so its degree is 2.
+// Thus, the answer is [2, 2, 2].
+
+// Example 2:
+
+// Input:
+// matrix := [][]int{{0, 1, 0}, {1, 0, 0}, {0, 0, 0}}
+
+// Output: [1,1,0]
+
+// Explanation:
+
+// Vertex 0 is connected to vertex 1, so its degree is 1.
+// Vertex 1 is connected to vertex 0, so its degree is 1.
+// Vertex 2 is not connected to any vertex, so its degree is 0.
+// Thus, the answer is [1, 1, 0].
+
