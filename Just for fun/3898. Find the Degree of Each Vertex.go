@@ -60,3 +60,18 @@
 // matrix[i][j] == matrix[j][i]
 
 package main
+
+// O(n*m) or O(v^2) or O(n), O(v)
+func findDegrees(matrix [][]int) []int {
+	res := []int{}
+	for _, arr := range matrix {
+		temp := 0
+		for _, num := range arr {
+			if num == 1 {
+				temp++
+			}
+		}
+		res = append(res, temp)
+	}
+	return res
+}
