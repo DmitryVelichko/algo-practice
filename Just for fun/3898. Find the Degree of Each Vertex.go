@@ -41,3 +41,22 @@
 // Vertex 2 is not connected to any vertex, so its degree is 0.
 // Thus, the answer is [1, 1, 0].
 
+// Example 3:
+
+// Input:
+// matrix := [][]int{{0}}
+
+// Output: [0]
+
+// Explanation:
+
+// There is only one vertex and it has no edges connected to it. Thus, the answer is [0].
+
+// Constraints:
+
+// 1 <= n == matrix.length == matrix[i].length <= 100​​​​​​​
+// ​​​​​​​matrix[i][i] == 0
+// matrix[i][j] is either 0 or 1
+// matrix[i][j] == matrix[j][i]
+
+package main
