@@ -39,3 +39,17 @@
 // 1 <= nums.length <= 100
 // 1 <= nums[i] <= 100
 
+package main
+
+// O(n), O(1)
+func alternatingSum(nums []int) int {
+	sum := 0
+	for i, num := range nums {
+		if i%2 == 0 {
+			sum += num
+		} else {
+			sum -= num
+		}
+	}
+	return sum
+}
