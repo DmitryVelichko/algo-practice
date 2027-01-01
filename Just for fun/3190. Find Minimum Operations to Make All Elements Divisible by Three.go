@@ -33,3 +33,25 @@
 // 1 <= nums.length <= 50
 // 1 <= nums[i] <= 50
 
+package main
+
+// O(n), O(1)
+func minimumOperations(nums []int) int {
+	res := 0
+	for _, num := range nums {
+		n := num
+		minOpsP := 0
+		for n%3 != 0 {
+			n++
+			minOpsP++
+		}
+		minOpsM := 0
+		n2 := num
+		for n2%3 != 0 {
+			n2--
+			minOpsM++
+		}
+		res += min(minOpsM, minOpsP)
+	}
+	return res
+}
