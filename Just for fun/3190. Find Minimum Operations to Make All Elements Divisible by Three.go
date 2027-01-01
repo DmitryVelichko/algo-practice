@@ -55,3 +55,14 @@ func minimumOperations(nums []int) int {
 	}
 	return res
 }
+
+// Time: O(n) | Space: O(1)
+func minimumOperations2(nums []int) int {
+	res := 0
+	for _, num := range nums {
+		if num%3 != 0 {
+			res++
+		}
+	}
+	return res
+}
