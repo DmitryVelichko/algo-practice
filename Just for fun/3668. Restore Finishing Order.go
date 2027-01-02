@@ -39,3 +39,20 @@
 // 1 <= friends[i] <= n
 // friends is strictly increasing
 
+package main
+
+// O(n+m), O(m+k), n = order length, m = friends length, k = number of matching elements
+func recoverOrder(order []int, friends []int) []int {
+	res := []int{}
+	hmap := make(map[int]bool)
+	for _, friend := range friends {
+		hmap[friend] = true
+	}
+
+	for _, ord := range order {
+		if _, ok := hmap[ord]; ok {
+			res = append(res, ord)
+		}
+	}
+	return res
+}
